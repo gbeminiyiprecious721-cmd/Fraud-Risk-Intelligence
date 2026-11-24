@@ -4,7 +4,9 @@ A fraud-detection decision-support system built on the IEEE-CIS Fraud Detection 
 
 **All 19 stages are approved and closed.** The authoritative, continuously maintained record of every decision, result, and limitation is [`docs/ML_WORKFLOW_STATE.md`](docs/ML_WORKFLOW_STATE.md) — if anything in this README and that file ever disagree, the state file is correct.
 
-This is a free/local portfolio project. It runs entirely on a single machine, with no cloud infrastructure, no paid service, and no public hosting. It demonstrates engineering discipline and methodology, not a production fraud-prevention system — see [Limitations, Responsible AI, and Future Work](#limitations-responsible-ai-and-future-work) before drawing any stronger conclusion from it.
+This is a free/local portfolio project. The pipeline, API and monitoring run on a single machine with no paid service, and a free public demonstration dashboard (synthetic data only) is hosted on Render. It demonstrates engineering discipline and methodology, not a production fraud-prevention system — see [Limitations, Responsible AI, and Future Work](#limitations-responsible-ai-and-future-work) before drawing any stronger conclusion from it.
+
+**Live demo:** [fraud-risk-intelligence.onrender.com](https://fraud-risk-intelligence.onrender.com) is an 11-view portfolio dashboard that scores a synthetic batch with the real model artifact (v1.0.0). It uses synthetic data only. It is hosted on the free Render tier, which sleeps when idle, so the first load can take about a minute.
 
 ---
 
