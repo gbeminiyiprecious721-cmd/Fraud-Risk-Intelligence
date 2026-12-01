@@ -1,5 +1,45 @@
 # Fraud Risk Intelligence
 
+**Ranks card transactions so a limited fraud-investigation team reviews the riskiest ones first.**
+On a held-out test set of 76,855 transactions (3.49% fraud), the top 1% of the ranked queue is **86% fraud**, about 25 times the base rate, and the top 5% catches **44% of all fraud**.
+
+**[Open the live dashboard](https://fraud-risk-intelligence.onrender.com)** (synthetic data, real model; free tier, so the first load can take about a minute)
+
+![Fraud Risk Intelligence dashboard overview](docs/images/dashboard-overview.png)
+
+## Result
+
+| Metric (final held-out test, scored once) | Value | No-skill baseline |
+|---|---|---|
+| Average precision | **0.428** (95% CI 0.408 to 0.445) | 0.035 |
+| ROC-AUC | 0.866 | 0.500 |
+| Precision / recall at top 1% of queue | 0.858 / 0.246 | 0.035 / 0.010 |
+| Precision / recall at top 5% of queue | 0.304 / 0.435 | 0.035 / 0.050 |
+
+Model: Random Forest trained on 438,125 transactions from the IEEE-CIS Fraud Detection data.
+
+## Who it is for
+
+A fraud operations analyst who can only investigate a fixed number of cases a day, and a risk manager choosing where to cut off the queue. The system ranks transactions for human review. It does **not** decide to decline a payment.
+
+## What this does not show
+
+- The score is uncalibrated, so it is a ranking signal, not a fraud probability.
+- It has not been shown to reduce real financial loss.
+- Random Forest is provisional; no gradient-boosting model was compared.
+- The dataset has no demographic attributes, so fairness was not tested.
+
+## What makes it trustworthy
+
+- Chronological splits, with a leakage register of every feature and when it would be known.
+- The final test set was scored once. A gap between the cross-validation mean (AP 0.512) and the final result (0.428) is reported, not hidden.
+- Two overclaims caught in an independent audit were corrected in the write-up.
+- Delivered as a working system: local API, dashboard, automated tests, a rehearsed rollback and drift monitoring.
+
+Full decision record: [`docs/ML_WORKFLOW_STATE.md`](docs/ML_WORKFLOW_STATE.md) · Method in 19 stages and the table of contents are below.
+
+## About this project
+
 A fraud-detection decision-support system built on the IEEE-CIS Fraud Detection dataset, developed end to end through a 19-stage, stage-gated ML engineering process: business framing, data validation, EDA, leakage-safe splitting, preprocessing, feature engineering, model selection, experiment tracking, hyperparameter tuning, evaluation, explainability, a responsible-AI review, a production pipeline, a local API, a UI, automated testing, local deployment with a tested rollback, and local monitoring.
 
 **All 19 stages are approved and closed.** The authoritative, continuously maintained record of every decision, result, and limitation is [`docs/ML_WORKFLOW_STATE.md`](docs/ML_WORKFLOW_STATE.md) — if anything in this README and that file ever disagree, the state file is correct.
